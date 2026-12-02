@@ -9,7 +9,8 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const BOSS_NAME = "Widow of Worlds";
+const NAME_PARTS = ["Widow", "of", "Worlds"] as const;
+const BOSS_NAME = NAME_PARTS.join(" ");
 
 function outputDir(): string {
   const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
