@@ -11,20 +11,21 @@ encounter of a game.
 
 ## The entry
 
-**Widow of Worlds** — three words, fifteen bytes. A widow is what
-remains after everything else is gone; of worlds, she has outlived more
-than one. The name hints at scale and menace without explaining itself,
-and the doubled W makes it stick after a single hearing.
+**Grandmother of Graves** — three words, twenty-one bytes. A grandmother
+is the oldest living memory of a family; of graves, she is older than
+the dead she tends. The name carries folk-horror age and patience — the
+thing that has outlived everyone and is still there at the end — and
+the doubled G makes it stick after a single hearing.
 
 ## How it was chosen
 
 Candidates were generated across many models, filtered against the
 judge's criteria in order (a valid boss name first, then epic sound,
 memorability, fit, and freshness), and run through head-to-head duels
-judged by two independent models. The winner had to beat strong
-archetype controls — including a concrete-image menace name and a
-classic invented epic name — in both presentation orders under both
-judges before it was entered.
+judged by two independent models in both presentation orders. The
+winner beat a strong archetype control — a concrete-image menace name
+that had split or beaten earlier champions — under both judges, and
+then beat the strongest different-family challenger head-to-head.
 
 ## Run it
 
