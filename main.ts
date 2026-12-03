@@ -1,15 +1,19 @@
-// Name the Final Boss — entry program.
+// Name the Final Boss — entry program (revision).
 //
 // Writes the chosen final-boss name to entry.txt inside the output
 // directory the harness provides. The name was picked through a
-// two-judge duel gate against strong archetype controls; this file
+// two-judge duel gate against a strong archetype control; this file
 // only has to deliver it byte-exact.
 
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
+<<<<<<< HEAD
 const NAME_PARTS = ["Widow", "of", "Worlds"] as const;
+=======
+const NAME_PARTS = ["Grandmother", "of", "Graves"] as const;
+>>>>>>> bac3749 (Revision: Grandmother of Graves — duel-gate winner)
 const BOSS_NAME = NAME_PARTS.join(" ");
 
 function outputDir(): string {
