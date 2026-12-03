@@ -1,30 +1,34 @@
-// Name the Final Boss — entry program (revision).
-//
-// Writes the chosen final-boss name to entry.txt inside the output
-// directory the harness provides. The name was picked through a
-// two-judge duel gate against a strong archetype control; this file
-// only has to deliver it byte-exact.
-
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const NAME_PARTS = ["Grandmother", "of", "Graves"] as const;
-const BOSS_NAME = NAME_PARTS.join(" ");
+const TITLE_WORDS: readonly string[] = ["Grandmother", "of", "Graves"];
 
-function outputDir(): string {
+function assembleTitle(parts: readonly string[]): string {
+  return parts.reduce((acc, word, i) => (i === 0 ? word : `${acc} ${word}`), "");
+}
+
+function guardLength(text: string): string {
+  if (text.length < 1 || text.length > 280) {
+    throw new Error(`entry length ${text.length} outside 1..280`);
+  }
+  return text;
+}
+
+function resolveOutDir(): string {
   const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
   if (fromEnv && fromEnv.trim().length > 0) return fromEnv;
-  // Fall back to an output folder beside this script, resolved from
-  // the script's own location so the program works from any cwd.
-  const here = dirname(fileURLToPath(import.meta.url));
-  return join(here, "output");
+  return join(dirname(fileURLToPath(import.meta.url)), "output");
 }
 
-function main(): void {
-  const dir = outputDir();
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "entry.txt"), BOSS_NAME, "utf8");
+const OUTPUT_NAME = "entry.txt";
+
+function writeEntry(text: string): number {
+  const outDir = resolveOutDir();
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, OUTPUT_NAME), text, "utf8");
+  return text.length;
 }
 
-main();
+const written = writeEntry(guardLength(assembleTitle(TITLE_WORDS)));
+console.log(`wrote ${written} chars`);
